@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todolist App</title>
+</head>
+<style>
+    nav {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 2px solid black;
+        margin-bottom: 40px;
+    }
+
+    .container {
+        border: 2px solid black;
+        padding: 20px;
+        margin: 10px 24%;
+        border-radius: 40px;
+        text-align: center;
+        width: 50%;
+    }
+
+    .all-but {
+        font-family: sans-serif;
+        font-size: 20px;
+        border: 2px solid black;
+        background-color: #078808;
+        color: white;
+        font-weight: 700;
+        padding: 10px 20px;
+        margin-bottom: 50px;
+        margin: 20px;
+        border-radius: 20px;
+        text-decoration: none;
+    }
+
+    .all-but:active {
+        transition: 0.3s;
+        background-color: #007a00;
+        color: rgb(255, 255, 255);
+        box-shadow: 8px -5px 5px 3px rgb(32, 32, 32)
+    }
+
+    .all-but:hover {
+        transition: 0.3s;
+        background-color: #016e01;
+        color: rgb(255, 255, 255);
+        box-shadow: 8px -5px 5px 3px rgb(167, 167, 169);
+        transform: scale(1.1);
+    }
+
+    h1 {
+        font-family: sans-serif;
+        font-weight: 900;
+    }
+
+    #box {
+        font-family: sans-serif;
+        border: 2px solid black;
+        padding: 20px 40px;
+        margin: 20px;
+        width: 300px;
+        border-radius: 20px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .add {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-bottom: 2px solid black;
+        padding-bottom: 50px;
+    }
+
+    .add button {
+        padding: 20px 50px;
+        border-radius: 20px;
+        background-color: rgb(47, 153, 188);
+        font-size: 20px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .add button:active {
+        transition: 0.3s;
+        background-color: rgb(87, 86, 86);
+        color: rgb(255, 255, 255);
+        box-shadow: 8px -5px 5px 3px rgb(32, 32, 32)
+    }
+
+    .add button:hover {
+        transition: 0.3s;
+        background-color: white;
+        color: black;
+        box-shadow: 8px -5px 5px 3px rgb(167, 167, 169);
+        transform: scale(1.1);
+    }
+
+    .ol {
+        font-family: sans-serif;
+        font-size: 20px;
+        /* padding-bottom: 15px; */
+        font-weight: 600;
+        text-align: center;
+        flex-wrap: wrap;
+    }
+
+    .ol li button {
+        background-color: red;
+        cursor: pointer;
+    }
+
+    .ol li input {
+        height: 20px;
+        width: 20px;
+
+    }
+
+    .completed {
+        text-decoration: line-through;
+        color: gray;
+    }
+
+    @media (max-width : 375px) {
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .container {
+            width: 90%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .container #box {
+            width: 70%;
+            margin:10px 10px;
+        }
+        nav{
+            gap: 60px;
+            display: flex;
+            justify-content: space-between;
+        }
+    }
+     @media (max-width : 770px){
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+        }
+        nav{
+            gap: 60px;
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+        .container{
+            width: 100%;
+            margin: 20px;
+        }
+     }
+</style>
+
+<body>
+    <nav>
+        <h1>Todo List</h1>
+        <a class="all-but" href="todologin.html">Log Out</a>
+    </nav>
+    <div class="container">
+
+        <div class="add">
+            <h1>Add Tasks</h1>
+            <div>
+                <input class="ad" id="box" type="text" placeholder="Add a task">
+                <button class="sub">Submit</button>
+            </div>
+        </div>
+        <h1>Todays tasks!</h1>
+        <div class="tasks">
+            <ol class="ol">
+                <!-- <li>
+                    <input class="check" type="checkbox">
+                    <button class="del all-but">Delete</button>
+                </li> -->
+            </ol>
+        </div>
+    </div>
+</body>
+<script>
+    // let ad = document.getElementsByClassName("ad").value; ====>TAKES INPUT
+    // let li = document.createElement("div");               ====>CREATES NEW ELEMENT
+    // li.textContent = ad;                                 
+    // let taskcontainer = document.querySelector(".tasks"); ====>CONTAINS THE TASKS
+    // taskcontainer.appendChild(li)                         ====APPENDS TASKS 
+    // ad.value = " ";                                       ====>SETS INPUT BOXES TO NULL AFTER INPUTING THE TASKS
+
+
+    document.querySelector(".sub").addEventListener("click", function () {
+        let ad = document.querySelector(".ad").value;
+
+        let li = document.createElement("li");
+        li.textContent = ad;
+
+        // delete variable
+        let deleteBtn = document.createElement("button")
+        deleteBtn.className = "all-but"
+        // delete button function
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", function () {
+            li.remove();
+        });
+        li.appendChild(deleteBtn);
+
+
+        // checkbox variable
+        let checkbox = document.createElement("input");
+        checkbox.type = "checkbox"
+        checkbox.className = "check";
+        //checkbox functionality
+        checkbox.addEventListener("click", function () {
+            li.classList.toggle("completed");
+        });
+        li.appendChild(checkbox);
+
+
+        let ol = document.querySelector(".ol");
+        ol.appendChild(li);
+
+        document.querySelector(".ad").value = "";
+    })
+</script>
+
+</html>

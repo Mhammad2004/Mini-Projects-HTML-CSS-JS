@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+</head>
+<style>
+    .container {
+        outline: 1px solid black;
+        border: 10px solid silver;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        margin: 50px;
+        padding: 30px;
+        border-radius: 50px;
+        background-color: rgb(167, 95, 235);
+
+    }
+
+    .h1 {
+        text-align: center;
+        width: 100%;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-size: 20px;
+        width: 100%;
+        /* margin:5px 20px;
+    padding:5px 20px; */
+    }
+
+    .style {
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-size: 20px;
+        width: 50%;
+        margin: 20px;
+        padding: 20px;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+
+    .style:hover {
+        box-shadow: 8px -5px 5px 3px rgb(114, 78, 158);
+        transition: 0.3s;
+        transform: scale(1.1);
+    }
+.style:active {
+    background-color:rgb(122, 14, 224) ;
+}
+    .display {
+        border: 2px solid black;
+        text-align: center;
+        background-color: skyblue;
+    }
+
+    .container button {
+        background-color: blueviolet;
+        color: white;
+        font-weight: 900;
+    }
+</style>
+
+<body>
+    <div class="h1">
+        <h1>Temperature Converter</h1>
+    </div>
+
+    <div class="container">
+        <input class="style inp1" type="text" placeholder="Enter temperature in celsius / fehrenheit">
+        <button class="style but1">Convert into fehrenheit</button>
+        <button class="style but2">Convert into Celsius</button>
+        <div class="style display">Display</div>
+    </div>
+</body>
+<script>
+    let but1 = document.querySelector(".but1");
+    let but2 = document.querySelector(".but2");
+    let dis = document.querySelector(".display");
+
+
+    but1.addEventListener("click", function () {
+        let C = parseFloat(document.querySelector(".inp1").value);
+
+        let F = (C * 9 / 5) + 32;
+
+        dis.textContent = `${Math.floor(F)} '`;
+    })
+    but2.addEventListener("click", function () {
+        let C = parseFloat(document.querySelector(".inp1").value);
+
+        let Cel = (C - 32) * 5 / 9;
+        dis.textContent = `${Cel} '`;
+    })
+</script>
+
+</html>

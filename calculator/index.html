@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #121212;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            flex-direction: column;
+        }
+
+        .container {
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            width: 320px;
+            max-width: 90%;
+        }
+
+        .display {
+            background: #333;
+            padding: 20px;
+            font-size: 32px;
+            text-align: right;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            min-height: 50px;
+            overflow-x: auto;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .button {
+            background: #444;
+            border: none;
+            padding: 20px;
+            font-size: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .button:hover {
+            background: #555;
+            transform: scale(1.05);
+        }
+
+        .button:active {
+            background: #666;
+        }
+
+        .button.zero {
+            grid-column: span 2;
+        }
+
+        .button.equal {
+            background: #00c853;
+            color: white;
+        }
+
+        .button.equal:hover {
+            background: #00e676;
+        }
+
+        .button.clear {
+            background: #d32f2f;
+            color: white;
+        }
+
+        .button.clear:hover {
+            background: #f44336;
+        }
+
+        @media screen and (max-width: 400px) {
+            .container {
+                padding: 20px;
+            }
+
+            .display {
+                font-size: 24px;
+                padding: 15px;
+            }
+
+            .button {
+                padding: 15px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="h1"><h1>Simple Calculator </h1></div>
+    <div class="container">
+        <div class="display" id="display"></div>
+        <div class="buttons">
+            <button class="button clear" onclick="clearDisplay()">C</button>
+            <button class="button" onclick="append('/')">÷</button>
+            <button class="button" onclick="append('*')">×</button>
+            <button class="button" onclick="append('-')">−</button>
+
+            <button class="button" onclick="append('7')">7</button>
+            <button class="button" onclick="append('8')">8</button>
+            <button class="button" onclick="append('9')">9</button>
+            <button class="button" onclick="append('+')">+</button>
+
+            <button class="button" onclick="append('4')">4</button>
+            <button class="button" onclick="append('5')">5</button>
+            <button class="button" onclick="append('6')">6</button>
+            <button class="button equal" onclick="calculate()">=</button>
+
+            <button class="button" onclick="append('1')">1</button>
+            <button class="button" onclick="append('2')">2</button>
+            <button class="button" onclick="append('3')">3</button>
+            <div></div>
+
+            <button class="button zero" onclick="append('0')">0</button>
+            <button class="button" onclick="append('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById("display");
+
+        function append(value) {
+            display.innerText += value;
+        }
+
+        function clearDisplay() {
+            display.innerText = "";
+        }
+
+        function calculate() {
+            try {
+                display.innerText = eval(display.innerText);
+            } catch {
+                display.innerText = "Error";
+            }
+        }
+    </script>
+</body>
+
+</html>

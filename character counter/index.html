@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character count</title>
+</head>
+<style>
+    .counter {
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        font-size: 20px;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-weight: 900;
+    }
+
+    .counter textarea {
+        width: 50%;
+        height: 50%;
+        font-size: 20px;
+        color: white;
+        background-color: black;
+        padding: 10px;
+        border-radius: 30px;
+    }
+
+    .display {
+        border: 2px solid black;
+        border-radius: 40px;
+        padding: 20px 40px;
+        margin-bottom: 50px;
+        background-color: brown;
+        color: white;
+    }
+
+    .sub {
+        border-radius: 40px;
+        padding: 20px 40px;
+        margin: 50px;
+        background-color: brown;
+        color: white;
+    }
+
+    .sub:active {
+        background-color: rgb(82, 2, 2);
+        transition: 0.3s;
+    }
+</style>
+
+<body>
+    <div class="counter">
+        <h1>Character Counter</h1>
+        <textarea class="text" placeholder="Enter Your comments"></textarea>
+        <button class="sub">Submit</button>
+        <div class="display">Display</div>
+    </div>
+</body>
+<script>
+    // let count = 0
+    let display = document.querySelector(".display");
+    let sub = document.querySelector(".sub");
+    let textarea = document.querySelector(".text");
+
+    sub.addEventListener("click", function () {
+        let count = textarea.value.length;
+        if (count > 100) {
+            textarea.style.backgroundColor = "red"; // ✅
+            display.innerHTML = `More than 100 characters! | ${count}`
+        }
+        else {
+            textarea.style.backgroundColor = "black"; // ✅
+            display.innerHTML = `${count}/100 | ${100 - count} remaining`
+        }
+    })
+</script>
+<div>lorem120</div>
+
+</html>

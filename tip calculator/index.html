@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculato</title>
+</head>
+<style>
+    .container {
+        font-family: sans-serif;
+        font-weight: 700;
+        border: 2px solid black;
+        margin: 5px;
+        padding: 50px;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        background-color: pink;
+        border-radius: 30px;
+    }
+
+    .container h1 {
+        font-size: 60px;
+    }
+
+    .box {
+        font-size: 20px;
+        font-family: sans-serif;
+        font-weight: 700;
+        margin-bottom: 10px;
+        padding: 20px;
+        border-radius: 20px;
+        width: 25%;
+        text-align: center;
+        background-color: rgb(111, 111, 202);
+        color: white;
+        cursor: pointer;
+    }
+    .box:active{
+        background-color:rgb(37, 37, 146) ;
+    }
+
+    .box input {
+        color: black;
+        background-color: bisque;
+    }
+
+    .display {
+        border: 2px solid black;
+    }
+
+    .calc {
+        border: 2px solid black;
+    }
+    .clr{
+        border: 2px solid black;
+    }
+    
+    .box:hover {
+        box-shadow: 8px -5px 5px 3px rgb(114, 78, 158);
+        transition: 0.3s;
+        transform: scale(1.01);
+    }
+.box:active {
+    background-color:rgb(122, 14, 224) ;
+}
+
+</style>
+
+<body>
+    <div class="container">
+        <h1>Tip Calculator</h1>
+        <div class="display box">Display</div>
+        <input class="box inp1" type="text" placeholder="Enter Price">
+        <input class="box inp2" type="text" placeholder="Enter Percentage%">
+        <div class="calc box">Calculate</div>
+        <div class="clr box ">Clear</div>
+    </div>
+</body>
+<script>
+    let inp1 = document.querySelector(".inp1");
+    let inp2 = document.querySelector(".inp2");
+    let cal = document.querySelector(".calc");
+    let dis = document.querySelector(".display");
+    let clr = document.querySelector(".clr")
+
+
+    cal.addEventListener("click", function () {
+        let price = parseFloat(inp1.value);
+        let percent = parseFloat(inp2.value);
+        let a = ((price * percent) / 100);
+        dis.innerHTML = a;
+    })
+
+    clr.addEventListener("click",function () {
+        inp1.value = " ";
+        inp2.value  = " ";
+        dis.innerHTML = " ";
+    })
+    
+</script>
+
+</html>

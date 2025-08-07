@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StopWatch</title>
+</head>
+<style>
+    .bts {
+        display: flex;
+        padding-top:200px ;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        font-weight: 900;
+        justify-content: center;
+        align-items: center;
+    }
+
+    button {
+        width: 250px;
+        padding: 30px 50px;
+        margin: 20px;
+        border-radius: 30px;
+        font-weight: 900;
+        font-size: 30px;
+        background-color: black;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:active {
+        transition: 0.3s;
+        background-color: rgb(87, 86, 86);
+        color: rgb(255, 255, 255);
+        box-shadow: 8px -5px 5px 3px rgb(32, 32, 32)
+
+    }
+    button:hover {
+        transition: 0.3s;
+        background-color: white;
+        color: black;
+        box-shadow: 8px -5px 5px 3px rgb(167, 167, 169);
+        transform: scale(1.1);
+    }
+
+    .display {
+        width: 250px;
+        height: 100px;
+        font-size: 30px;
+        text-align: center;
+        border: 2px solid white;
+        outline: 2px solid black;
+        margin: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 30px;
+
+    }
+</style>
+
+<body>
+    <div class="bts">
+        <button class="start">START</button>
+        <button class="stop">STOP</button>
+        <button class="reset">RESET</button>
+        <div class="display">DISPLAY</div>
+    </div>
+    <script src="SCRIPT2.JS"></script>
+</body>
+
+</html>
